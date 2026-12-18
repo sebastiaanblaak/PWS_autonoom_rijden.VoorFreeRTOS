@@ -78,10 +78,6 @@ float afstand;
   }
  }
 
-
-//    ENCODER_A.DraaiRichting = -1;
-// }
-// }
  void IRAM_ATTR PulsenB () {
  if (digitalRead(ENCODER_B.SignaalB) == HIGH) {
    ENCODER_B.AantalPulsen--;
@@ -165,252 +161,247 @@ totaleAfstand += (abs(ENCODER_A.afstand) + abs(ENCODER_B.afstand)) / 2.0;
 }
 
 
-// Adafruit_VL53L0X sensor1;
-// Adafruit_VL53L0X sensor2; 
-// Adafruit_VL53L0X sensor3; 
-// Adafruit_VL53L0X sensor4; 
-// Adafruit_VL53L0X sensor5; 
-// Adafruit_VL53L0X sensor6;
+ Adafruit_VL53L0X sensor1;
+ Adafruit_VL53L0X sensor2; 
+ Adafruit_VL53L0X sensor3; 
+ Adafruit_VL53L0X sensor4; 
+ Adafruit_VL53L0X sensor5; 
+ Adafruit_VL53L0X sensor6;
 
-// VL53L0X_RangingMeasurementData_t meting1achteruit;
-// VL53L0X_RangingMeasurementData_t meting2;
-// VL53L0X_RangingMeasurementData_t meting3;
-// VL53L0X_RangingMeasurementData_t meting4;
-// VL53L0X_RangingMeasurementData_t meting5;
-// VL53L0X_RangingMeasurementData_t meting6;
+ VL53L0X_RangingMeasurementData_t meting1achteruit;
+ VL53L0X_RangingMeasurementData_t meting2;
+ VL53L0X_RangingMeasurementData_t meting3;
+ VL53L0X_RangingMeasurementData_t meting4;
+ VL53L0X_RangingMeasurementData_t meting5;
+ VL53L0X_RangingMeasurementData_t meting6;
 
-// void TCA9548_select(uint8_t channel) {
- // if (channel > 7) return; // Invalid channel
- // Wire.beginTransmission(0x70);
- // Wire.write(1 << channel);
- // byte error = Wire.endTransmission();
- //   if (error != 0) {
- //   Serial.print("MUX fout op kanaal: ");
- //   Serial.print(channel);
- //   Serial.print(" | Foutcode: ");
- //   Serial.println(error);
-// }
-// }
+ void TCA9548_select(uint8_t channel) {
+  if (channel > 7) return; // Invalid channel
+  Wire.beginTransmission(0x70);
+  Wire.write(1 << channel);
+  byte error = Wire.endTransmission();
+    if (error != 0) {
+    Serial.print("MUX fout op kanaal: ");
+    Serial.print(channel);
+    Serial.print(" | Foutcode: ");
+    Serial.println(error);
+  }
+ }
 
-// void setup() {
-//  Serial.begin(115200);
+ void setup() {
+  Serial.begin(115200);
 
-//  Wire.begin(38, 39);
-//  TCA9548_select(0);
-//  if (!sensor1.begin()) {
-//    Serial.println("Sensor 1 (achter) niet gevonden");
-//  }
-//  TCA9548_select(1);
-//  delay(10);
-//  if (!sensor2.begin()) {
-//    Serial.println("Sensor 2 niet gevonden");
-//  }
-//  TCA9548_select(2);
-//  delay(10);
-//  if (!sensor3.begin()) {
-//    Serial.println("Sensor 3 niet gevonden");
-//  }
-//  TCA9548_select(3);
-//  delay(10);
-//  if (!sensor4.begin()) {
-//    Serial.println("Sensor 4 niet gevonden");
-//  }
-//  TCA9548_select(4);
-//  delay(10);
-//  if (!sensor5.begin()) {
-//    Serial.println("Sensor 5 niet gevonden");
-//  }
-//  TCA9548_select(5);
-//  delay(10);
-//  if (!sensor6.begin()) {
-//    Serial.println("Sensor 6 niet gevonden");
-//  }
-// }
+  Wire.begin(38, 39);
+  TCA9548_select(0);
+  if (!sensor1.begin()) {
+    Serial.println("Sensor 1 (achter) niet gevonden");
+  }
+  TCA9548_select(1);
+  delay(10);
+  if (!sensor2.begin()) {
+    Serial.println("Sensor 2 niet gevonden");
+  }
+  TCA9548_select(2);
+  delay(10);
+  if (!sensor3.begin()) {
+    Serial.println("Sensor 3 niet gevonden");
+  }
+  TCA9548_select(3);
+  delay(10);
+  if (!sensor4.begin()) {
+    Serial.println("Sensor 4 niet gevonden");
+  }
+  TCA9548_select(4);
+  delay(10);
+  if (!sensor5.begin()) {
+    Serial.println("Sensor 5 niet gevonden");
+  }
+  TCA9548_select(5);
+  delay(10);
+  if (!sensor6.begin()) {
+    Serial.println("Sensor 6 niet gevonden");
+  }
+ }
 
-// void loop() {
-//  TCA9548_select(0);
-//   delay(10);
-//  sensor1.rangingTest(&meting1achteruit, false);
+ void loop() {
+  TCA9548_select(0);
+   delay(10);
+  sensor1.rangingTest(&meting1achteruit, false);
   
-//  if (meting1achteruit.RangeStatus != 4) {
-//    Serial.print("Sensor 1 (achter) afstand: ");
-//    Serial.print(meting1achteruit.RangeMilliMeter);
-//    Serial.println(" mm");
- // } else {
- //   Serial.println("Sensor 1 buiten bereik");
- // }
+  if (meting1achteruit.RangeStatus != 4) {
+    Serial.print("Sensor 1 (achter) afstand: ");
+    Serial.print(meting1achteruit.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 1 buiten bereik");
+  }
 
- // TCA9548_select(1);
-  // delay(10);
- // sensor2.rangingTest(&meting2, false);
- // if (meting2.RangeStatus != 4) {
-   // Serial.print("Sensor 2 afstand: ");
-   // Serial.print(meting2.RangeMilliMeter);
-   // Serial.println(" mm");
- // } else {
- //   Serial.println("Sensor 2 buiten bereik");
- // }
- // TCA9548_select(2);
- //  delay(10);
- // sensor3.rangingTest(&meting3, false);
- // if (meting3.RangeStatus != 4) {
- //   Serial.print("Sensor 3 afstand: ");
- //   Serial.print(meting3.RangeMilliMeter);
- //   Serial.println(" mm");
- // } else {
- //   Serial.println("Sensor 3 buiten bereik");
- // }
- // TCA9548_select(3);
- //   delay(10);
- // sensor4.rangingTest(&meting4, false);
- // if (meting4.RangeStatus != 4) {
- //   Serial.print("Sensor 4 afstand: ");
- //   Serial.print(meting4.RangeMilliMeter);
- //   Serial.println(" mm");
- // } else {
- //   Serial.println("Sensor 4 buiten bereik");
- // }
- // TCA9548_select(4);
- //   delay(10);
- // sensor5.rangingTest(&meting5, false);
- // if (meting5.RangeStatus != 4) {
- //   Serial.print("Sensor 5 afstand: ");
- //   Serial.print(meting5.RangeMilliMeter);
- //   Serial.println(" mm");
- // } else {
-//    Serial.println("Sensor 5 buiten bereik");
-//  }
-//  TCA9548_select(5);
-//    delay(10);
-//  sensor6.rangingTest(&meting6, false);
- // if (meting6.RangeStatus != 4) {
-//    Serial.print("Sensor 6 afstand: ");
-//    Serial.print(meting6.RangeMilliMeter);
- //   Serial.println(" mm");
-//  } else {
-//    Serial.println("Sensor 6 buiten bereik");
-//  }
-//  delay(100);
-// }
+  TCA9548_select(1);
+   delay(10);
+  sensor2.rangingTest(&meting2, false);
+  if (meting2.RangeStatus != 4) {
+    Serial.print("Sensor 2 afstand: ");
+    Serial.print(meting2.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 2 buiten bereik");
+  }
+  TCA9548_select(2);
+   delay(10);
+  sensor3.rangingTest(&meting3, false);
+  if (meting3.RangeStatus != 4) {
+    Serial.print("Sensor 3 afstand: ");
+    Serial.print(meting3.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 3 buiten bereik");
+  }
+  TCA9548_select(3);
+    delay(10);
+  sensor4.rangingTest(&meting4, false);
+  if (meting4.RangeStatus != 4) {
+    Serial.print("Sensor 4 afstand: ");
+    Serial.print(meting4.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 4 buiten bereik");
+  }
+  TCA9548_select(4);
+    delay(10);
+  sensor5.rangingTest(&meting5, false);
+  if (meting5.RangeStatus != 4) {
+    Serial.print("Sensor 5 afstand: ");
+    Serial.print(meting5.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 5 buiten bereik");
+  }
+  TCA9548_select(5);
+    delay(10);
+  sensor6.rangingTest(&meting6, false);
+  if (meting6.RangeStatus != 4) {
+    Serial.print("Sensor 6 afstand: ");
+    Serial.print(meting6.RangeMilliMeter);
+    Serial.println(" mm");
+  } else {
+    Serial.println("Sensor 6 buiten bereik");
+  }
+  delay(100);
+ }
 
 
-// Motor struct
-// typedef struct {
-// int in1;
-// int in2;
-// int pwm;
+ Motor struct
+ typedef struct {
+ int in1;
+ int in2;
+ int pwm;
 
-//   void init(int pin1, int pin2, int pwmPin) {
- //   in1 = pin1;
- //   in2 = pin2;
- //   pwm = pwmPin;
+   void init(int pin1, int pin2, int pwmPin) {
+    in1 = pin1;
+    in2 = pin2;
+    pwm = pwmPin;
 
- //  pinMode(in1, OUTPUT);
- //  pinMode(in2, OUTPUT);
- //  pinMode(pwm, OUTPUT);
- // }
+   pinMode(in1, OUTPUT);
+   pinMode(in2, OUTPUT);
+   pinMode(pwm, OUTPUT);
+  }
 
-  // Motorspeed
- // void set(float speed) {
- // speed = constrain(speed, -255, 255);
+   Motorspeed
+  void set(float speed) {
+  speed = constrain(speed, -255, 255);
 
- // if (speed > 0) {
- //    digitalWrite(in1, HIGH);
- //    digitalWrite(in2, LOW);
-//  }
-//   else if (speed < 0) {
-//      digitalWrite(in1, LOW);
-//      digitalWrite(in2, HIGH);
-//    }
-//    else {
-//       // Stop
-//      digitalWrite(in1, LOW);
-//      digitalWrite(in2, LOW);
-//    }
+  if (speed > 0) {
+     digitalWrite(in1, HIGH);
+     digitalWrite(in2, LOW);
+  }
+   else if (speed < 0) {
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, HIGH);
+    }
+    else {
+       // Stop
+      digitalWrite(in1, LOW);
+      digitalWrite(in2, LOW);
+   }
 
-//    analogWrite(pwm, abs(speed));
-// }
-
-// } motor;
+    analogWrite(pwm, abs(speed));
+ } motor;
 // Motoren
-// motor motorA;
-// motor motorB;
+ motor motorA;
+ motor motorB;
 
 
-//void setup() {
+void setup() {
 
- //Serial.begin(115200);
+ Serial.begin(115200);
 
-  // Standby activeren
- // pinMode(STBY, OUTPUT);
- // digitalWrite(STBY, HIGH);
-
-
-//  motorA.init(IN1A, IN2A, MOTOR_A_PWM);
- // motorB.init(IN1B, IN2B, MOTOR_B_PWM);
-
- // Serial.println("JeftAI is ready to rumble!");
- // Serial.println("Gebruik A:150 of B:-100");
-// }
+   Standby activeren
+  pinMode(STBY, OUTPUT);
+  digitalWrite(STBY, HIGH);
 
 
-// void loop() {
- //  if (Serial.available() > 0) {
+  motorA.init(IN1A, IN2A, MOTOR_A_PWM);
+  motorB.init(IN1B, IN2B, MOTOR_B_PWM);
 
-  // incomingByte = Serial.readStringUntil('\n');
- //  incomingByte.trim();
+  Serial.println("JeftAI is ready to rumble!");
+  Serial.println("Gebruik A:150 of B:-100");
+ }
+
+
+ void loop() {
+   if (Serial.available() > 0) {
+
+   incomingByte = Serial.readStringUntil('\n');
+   incomingByte.trim();
     
-  // if (incomingByte.startsWith("A:")) {
+   if (incomingByte.startsWith("A:")) {
 
-  //    float speed = incomingByte.substring(2).toFloat();
+      float speed = incomingByte.substring(2).toFloat();
 
-  //    motorA.set(speed);
+      motorA.set(speed);
 
-   //   Serial.print("Motor A snelheid: ");
-    //  Serial.println(speed);
-  // }
-   // else if (incomingByte.startsWith("B:")) {
+      Serial.print("Motor A snelheid: ");
+      Serial.println(speed);
+   }
+    else if (incomingByte.startsWith("B:")) {
 
-   //  float speed = incomingByte.substring(2).toFloat();
+     float speed = incomingByte.substring(2).toFloat();
 
-   //  motorB.set(speed);
+     motorB.set(speed);
 
-   //  Serial.print("Motor B snelheid: ");
-   //  Serial.println(speed);
-   // }
-   // }
- // }
-
-
+     Serial.print("Motor B snelheid: ");
+     Serial.println(speed);
+    }
+    }
+  }
 
 
 
- // https://youtu.be/XWQsqPQOW-U?si=6qVAkwbIotevEuhy
- //https://youtu.be/HLd_ZyfEFGc?si=eFjGVwYkuIzvcGov
- // https://youtu.be/buFKeqbafDI?si=HlExuF7Dr_FoL5w1
- //https://learn.adafruit.com/working-with-multiple-i2c-devices/three-devices-using-multiplexer
-// void printSensorDistance() {
-  // Serial.print("Sensor 1 (achter)afstand: ");
-  // Serial.print(meting1achteruit.RangeMilliMeter);
-  // Serial.println(" mm");
 
- //  Serial.print("Sensor 2 afstand: ");
- //  Serial.print(meting2.RangeMilliMeter);
- //  Serial.println(" mm");
 
-   //   Serial.print("Sensor 3 afstand: ");
-    //  Serial.print(meting3.RangeMilliMeter);
-     // Serial.println(" mm");
 
-   // Serial.print("Sensor 4 afstand: ");
-   // Serial.print(meting4.RangeMilliMeter);
-    // Serial.println(" mm");
+ void printSensorDistance() {
+   Serial.print("Sensor 1 (achter)afstand: ");
+   Serial.print(meting1achteruit.RangeMilliMeter);
+   Serial.println(" mm");
 
-  // Serial.print("Sensor 5 afstand: ");
- // Serial.print(meting5.RangeMilliMeter);
-//   Serial.println(" mm");
+   Serial.print("Sensor 2 afstand: ");
+   Serial.print(meting2.RangeMilliMeter);
+   Serial.println(" mm");
 
- // Serial.print("Sensor 6 afstand: ");
- // Serial.print(meting6.RangeMilliMeter);
- // Serial.println(" mm");
-// }
+      Serial.print("Sensor 3 afstand: ");
+      Serial.print(meting3.RangeMilliMeter);
+      Serial.println(" mm");
+
+    Serial.print("Sensor 4 afstand: ");
+    Serial.print(meting4.RangeMilliMeter);
+     Serial.println(" mm");
+
+   Serial.print("Sensor 5 afstand: ");
+  Serial.print(meting5.RangeMilliMeter);
+   Serial.println(" mm");
+
+  Serial.print("Sensor 6 afstand: ");
+  Serial.print(meting6.RangeMilliMeter);
+  Serial.println(" mm");
+ }
